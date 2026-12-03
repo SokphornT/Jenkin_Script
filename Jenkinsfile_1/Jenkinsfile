@@ -1,0 +1,35 @@
+pipeline {
+    agent any
+    stages {
+        // this stage is just checkout
+        stage ('checkout') {
+            steps {
+                echo "Checking from private repo"
+            }
+        }
+    // this stage is just build
+        stage ('build') {
+            steps {
+                echo "this is the build step"
+            }
+        }
+    // this stage is just push
+        stage ('push') {
+            steps {
+                echo "this is the push step"
+            }
+        }
+    // this stage is just deploy
+        stage ('deploy') {
+            steps {
+                echo "this is the deploy step"
+            }
+        }
+    // this stage is just test
+        stage ('test') {
+            steps {
+                echo "this is the test step"
+            }
+        }
+    }
+}
