@@ -1,0 +1,38 @@
+pipeline {
+    agent any
+    environment {
+        IMAGE = 'sokphrnt/11_devops_check'
+        TAG = 'v1'
+    }
+    stages {
+        stage('checkout') {
+            steps {
+                echo 'Checking from private repo'
+            }
+        }
+        stage('build') {
+            steps {
+                 sh 'docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v /run/desktop/mnt/host/c/SK_Project/pipeline/11_check_devops:/work -w /work docker:cli docker build -t "$IMAGE:$TAG" -t "$IMAGE:latest" .'
+            }
+        }
+        stage('push') {
+            steps {
+                withCredentials([usernamePassword(credentialsId: 'docker_credentail', passwordVariable: 'DOCKERHUB_PWD', usernameVariable: 'DOCKERHUB_USER')]) {
+                    sh 'echo "$DOCKERHUB_PWD" | docker login -u "$DOCKERHUB_USER" --password-stdin'
+                    sh 'docker push "$IMAGE:$TAG"'
+                    sh 'docker push "$IMAGE:latest"'
+                }
+            }
+        }
+        stage('deploy') {
+            steps {
+                echo 'this is the deploy step'
+            }
+        }
+        stage('test') {
+            steps {
+                echo 'this is the test step'
+            }
+        }
+    }
+}
