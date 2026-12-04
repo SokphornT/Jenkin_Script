@@ -1,0 +1,34 @@
+pipeline{
+    agent any
+    stages{
+        // clone project
+        stage ('checkout'){
+            steps {
+               git "https://gitlab.com/sk_dev_test/11_check_devops.git"
+            }
+        }
+        stage ('test') {
+
+            when {
+                expression{
+                    params.env.RUN_TEST == true
+                }
+            }
+
+            steps {
+                sh """ npm run test """
+            }
+     }
+    }
+    post{
+        always{
+            echo "========always========"
+        }
+        success{
+            echo "========pipeline executed successfully ========"
+        }
+        failure{
+            echo "========pipeline execution failed========"
+        }
+    }
+}
